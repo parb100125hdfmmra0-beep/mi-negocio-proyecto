@@ -30,3 +30,20 @@
     </ul>
 </div>
 {% endblock %}
+<div class="page-header">
+<h1>Productos</h1>
+<div class="actions no-print">
+<a href="{% url 'producto_create' %}" class="btn btn-primary">+ Nuevo</a>
+<button type="button" class="btn btn-secondary" onclick="window.print()">
+🖨 Imprimir
+</button>
+</div>
+</div>
+<!-- Encabezado solo visible al imprimir -->
+<div class="print-only">
+<h2>Catálogo de Productos</h2>
+<p>Generado el {% now "d/m/Y H:i" %} — Proyecto PEC</p>
+</div>
+<table class="tabla-imprimible">
+<!-- ... tu tabla ... -->
+</table>
