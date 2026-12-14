@@ -232,3 +232,49 @@ input:focus, select:focus, textarea:focus {
         margin-bottom: 8px;
     }
 }
+/* Botón y layout */
+.page-header {
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: var(--space);
+margin-bottom: var(--space);
+flex-wrap: wrap;
+}
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+/* Solo visible al imprimir */
+.print-only { display: none; }
+/* Reglas de impresión */
+@media print {
+.site-header,
+.site-footer,
+.actions,
+.btn,
+.messages,
+nav,
+.no-print {
+display: none !important;
+}
+body {
+background: white !important;
+color: black !important;
+font-size: 12pt;
+}
+.container { max-width: 100% !important; padding: 0 !important; }
+table {
+width: 100% !important;
+box-shadow: none !important;
+border: 1px solid #000 !important;
+font-size: 11pt;
+}
+th, td {
+border: 1px solid #000 !important;
+padding: 0.4rem !important;
+
+}
+th { background: #f0f0f0 !important; color: #000 !important; }
+tr, img { page-break-inside: avoid; }
+h1 { font-size: 16pt; margin-bottom: 1rem; }
+.print-only { display: block; margin-bottom: 1rem; }
+}
